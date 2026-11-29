@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { PROJECTS, SECTIONS } from "./data/projects";
-import { hashPassword, isAuthed, setAuthed, PASSWORD_HASH } from "./lib/auth";
+import { hashPassword, isAuthed, isSharePath, setAuthed, PASSWORD_HASH } from "./lib/auth";
 import Starfield from "./Starfield";
 import styles from "./App.module.css";
 
@@ -115,9 +115,13 @@ function Portfolio() {
 }
 
 export default function App() {
-  const [authed, setAuthedState] = useState(false);
+  const [authed, setAuthedState] = useState(() => isSharePath());
 
   useEffect(() => {
+    if (isSharePath()) {
+      setAuthedState(true);
+      return;
+    }
     setAuthedState(isAuthed());
   }, []);
 

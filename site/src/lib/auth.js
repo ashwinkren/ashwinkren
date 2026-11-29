@@ -9,6 +9,14 @@ export async function hashPassword(value) {
 
 export const AUTH_KEY = "ashwinkren-auth";
 
+// Shareable logged-in URL: https://ashwinkren.com/in
+export const SHARE_PATH = "/in";
+
+export function isSharePath(pathname = window.location.pathname) {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  return path === SHARE_PATH;
+}
+
 export function isAuthed() {
   return sessionStorage.getItem(AUTH_KEY) === "1";
 }

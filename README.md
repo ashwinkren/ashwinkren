@@ -4,8 +4,9 @@ Password-protected portfolio — one page, 8 projects in a 2×4 grid.
 
 ## Access
 
-1. Go to **https://ashwinkren.com**
-2. Password: **`winter`**
+Password gate: **https://ashwinkren.com** — password **`winter`**
+
+Already logged in: **https://ashwinkren.com/in**
 
 ## Local dev
 
